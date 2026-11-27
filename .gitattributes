@@ -1,0 +1,3 @@
+# Count notebooks and their HTML exports as documentation, so GitHub reports
+# the project language from the Python source code.
+notebooks/** linguist-documentation
