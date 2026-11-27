@@ -29,7 +29,7 @@ The application runs against local Ollama models and can use GitHub data for ing
 3. **Analyze Sprints** (5–15 mins)
    - Go to the **Sprint Analysis** tab
    - Select repository and upload sprint JSON data, or use demo data
-   - Choose evaluation mode (Resilient, Synthetic, Real)
+   - Choose evaluation mode (Resilient or Strict)
    - Select desired local Ollama model
    - Click "Run Inference" to trigger the agent pipeline
    - View results and recommendations
@@ -88,7 +88,7 @@ graph TD
 1. **Data Ingestion**: Collect GitHub repository data (issues, PRs, commits, discussions)
 2. **Feature Extraction**: Process raw data into actionable sprint metrics
 3. **Retrieval-Augmented Generation (RAG)**: Use ChromaDB vector store to provide context-aware prompts
-4. **Multi-Agent Analysis**: 11 specialized agents analyze different aspects in parallel
+4. **Multi-Agent Analysis**: 11 specialized agents analyze different aspects in sequence, each building on the shared state from the previous agent
 5. **Report Generation**: Consolidate findings into sprint health scores, risk assessments, and actionable recommendations
 
 ## Setup
@@ -171,6 +171,7 @@ Open your browser to `http://localhost:8000`
 - Upload sprint JSON file, or use **Demo (Mock Data)** for testing
 - Choose evaluation mode:
   - **Resilient (Graceful fallbacks)**: Recommended for most use cases
+  - **Strict (Fail on LLM errors)**: Reports LLM failures as errors instead of substituting rule-based fallbacks
 - Select a local Ollama model from the dropdown
 - Click **Run Inference**
 - View analysis results and sprint recommendations
