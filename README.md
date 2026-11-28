@@ -103,10 +103,9 @@ graph TD
 - **GitHub Token** (required for GitHub API ingestion)
   - Create a personal access token at [github.com/settings/tokens](https://github.com/settings/tokens)
 
-### Step 1: Clone & Environment
+### Step 1: Environment
 
 ```bash
-git clone https://github.com/bibekgupta3333/repo-sprint.git
 cd repo-sprint
 ```
 
